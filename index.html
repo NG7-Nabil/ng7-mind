@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>NG7 MIND</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="tapStars" aria-hidden="true"></div>
+<div id="burst" aria-hidden="true"></div>
+
+<header id="topbar">
+  <button id="logoBtn" type="button" aria-label="NG7">
+    <img src="assets/ng7-letters.webp" alt="NG7" draggable="false">
+  </button>
+  <div id="brand"><span>MIND</span></div>
+  <div id="xpChip" class="glass-chip" dir="ltr"></div>
+</header>
+
+<main id="views">
+  <section id="view-home" class="view active"></section>
+  <section id="view-games" class="view"></section>
+  <section id="view-progress" class="view"></section>
+  <section id="view-settings" class="view"></section>
+  <section id="view-game" class="view">
+    <div id="gameHead" class="glass">
+      <button id="gameExit" class="mini glass" type="button"></button>
+      <div id="gameTitleWrap">
+        <div id="gameTitle"></div>
+        <div id="gameSub"></div>
+      </div>
+      <button id="gamePause" class="mini glass" type="button" hidden></button>
+    </div>
+    <div id="sessionBar" hidden><div id="sessionFill"></div></div>
+    <div id="gameHud"></div>
+    <div id="gameStage"></div>
+    <div id="pauseOverlay" hidden>
+      <div class="glass panel pauseBox">
+        <div id="pauseTitle"></div>
+        <button id="btnResume" class="bigBtn glass" type="button"></button>
+        <button id="btnQuitGame" class="mini glass" type="button"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav id="pillbar" class="glass" aria-label="tabs">
+  <div id="pill"></div>
+  <button class="tab active" data-view="home" type="button">
+    <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span data-i18n="tabHome"></span>
+  </button>
+  <button class="tab" data-view="games" type="button">
+    <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 13.5 10.5 20H3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 13.5v7M13.5 17h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span data-i18n="tabGames"></span>
+  </button>
+  <button class="tab" data-view="progress" type="button">
+    <svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span data-i18n="tabProgress"></span>
+  </button>
+  <button class="tab" data-view="settings" type="button">
+    <svg viewBox="0 0 24 24"><path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h11M19.5 17H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.3" fill="currentColor"/><circle cx="9.5" cy="12" r="2.3" fill="currentColor"/><circle cx="17" cy="17" r="2.3" fill="currentColor"/></svg>
+    <span data-i18n="tabSettings"></span>
+  </button>
+</nav>
+
+<div id="confirmWrap" hidden>
+  <div id="confirmBox" class="glass">
+    <div id="confirmText"></div>
+    <div id="confirmBtns">
+      <button id="confirmNo" class="mini glass" type="button"></button>
+      <button id="confirmYes" class="mini glass danger" type="button"></button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="glass" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
