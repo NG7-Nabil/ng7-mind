@@ -43,6 +43,11 @@ seqRepeat:"كرر نفس التسلسل",matchBtn:"نفس اللي قبل؟ MATC
 stroopHint:"اضغط لون الحبر، مو الكلمة!",oddHint:"وحدة مختلفة عن الباقي… عين الصقر!",
 matrixHint:"شو القطعة الناقصة؟",logicHint:"شغّل مخك — اختر الجواب الصح",
 cardsHint:"طابق كل زوجين",moves:"حركات",pairs:"أزواج",
+cupsHint:"كرة ذهبية وحدة تختبئ تحت كوب — تتبعها بعينك بدون ما ترمش!",cupsWatch:"الكرة تحت الكوب {n}… ركّز",
+cupsShuffle:"تتبع الكوب بعينك…",cupsPick:"وين الكرة؟ اختر رقم الكوب",cupsFound:"لقيتها! عين صقر 🦅",
+cupsMissed:"كانت تحت الكوب {n}",cupsTier:"درجة {a}/6",impossible:"المستحيل 🔥",cupsCount:"{n} كوب",
+countHint:"ركّز على لون واحد بس، وعدّه… وتجاهل الباقي",countWatch:"عدّ كرات اللون {color}",
+countHowMany:"كم كرة لونها {color} كانت؟",countAnswer:"كانوا {n}",
 deckLearn:"احفظ هذي — بترجع لك بمراجعات متباعدة",deckRecall:"تتذكر معناها؟",reveal:"اكشف",
 gradeForgot:"نسيت",gradeHard:"صعبة",gradeGood:"جيدة",gradeEasy:"سهلة",
 deckDone:"خلصت المراجعات",nextReview:"المراجعة الجاية بعد {n} يوم",dueToday:"مستحقة اليوم",
@@ -56,7 +61,7 @@ achFirst:"أول خطوة",achFirstD:"أكمل أول لعبة",achStreak3:"ثل
 achStreak7:"أسبوع كامل",achStreak7D:"العب 7 أيام متتالية",achXp500:"500 XP",achXp500D:"اجمع 500 XP",
 achXp2000:"2000 XP",achXp2000D:"اجمع 2000 XP",achPerfect:"دقة كاملة",achPerfectD:"لعبة بدقة 100%",
 achSchulte:"عين سريعة",achSchulteD:"أكمل Schulte تحت 45 ثانية",achDeck:"حفظ طويل",achDeckD:"راجع 20 بطاقة",
-achAll:"المستكشف",achAllD:"العب كل الألعاب الـ12",achLevel5:"مستوى 5",achLevel5D:"وصل للمستوى 5",
+achAll:"المستكشف",achAllD:"العب كل الألعاب الـ14",achCups:"صياد الذهب",achCupsD:"لاقي الكرة الذهبية بمستوى 9 أو أعلى",achLevel5:"مستوى 5",achLevel5D:"وصل للمستوى 5",
 unlocked:"إنجاز جديد: {n}",goalDone:"هدف اليوم اكتمل!",perGame:"نتائج الألعاب",
 g_schulte:"أرقام Schulte",g_schulte_d:"ابحث 1 ثم 2 ثم 3… بالترتيب وبسرعة",
 g_numbers:"ذاكرة الأرقام",g_numbers_d:"احفظ الرقم بمجموعات صغيرة واسترجعه",
@@ -66,6 +71,8 @@ g_sequence:"تسلسل النجوم",g_sequence_d:"راقب التسلسل وك�
 g_nback:"N-Back",g_nback_d:"نفس المكان قبل كم خطوة؟ تركيز عميق",
 g_stroop:"ستروب",g_stroop_d:"لون الحبر يخدعك — ركّز واختر الصح",
 g_odd:"عين الصقر",g_odd_d:"وحدة مختلفة بتفصيل صغير… لاقيها",
+g_cups:"الكوب الذهبي",g_cups_d:"25 كوب وكرة ذهبية — تتبعها واختر الرقم",
+g_count:"عدّ اللون",g_count_d:"عدّ لون واحد بين الكرات وتجاهل الرمادي",
 g_matrix:"لغز الأنماط",g_matrix_d:"اكتشف قاعدة الشبكة والقطعة الناقصة",
 g_logic:"تشغيل المخ",g_logic_d:"متتاليات وحساب ذهني ومنطق سريع",
 g_cards:"مطابقة البطاقات",g_cards_d:"اقلب وطابق الأزواج من ذاكرتك",
@@ -102,6 +109,11 @@ seqRepeat:"Répète la même séquence",matchBtn:"Même qu'avant ? MATCH",nbackH
 stroopHint:"Touche la couleur de l'encre, pas le mot !",oddHint:"Une tuile diffère… œil de faucon !",
 matrixHint:"Quelle pièce manque ?",logicHint:"Allume ton cerveau — choisis la bonne réponse",
 cardsHint:"Retrouve chaque paire",moves:"coups",pairs:"paires",
+cupsHint:"Une balle dorée se cache sous un gobelet — suis-la des yeux sans cligner !",cupsWatch:"La balle est sous le gobelet {n}… concentre-toi",
+cupsShuffle:"Suis le gobelet des yeux…",cupsPick:"Où est la balle ? Choisis le numéro",cupsFound:"Trouvée ! Œil de faucon 🦅",
+cupsMissed:"Elle était sous le gobelet {n}",cupsTier:"Palier {a}/6",impossible:"IMPOSSIBLE 🔥",cupsCount:"{n} gobelets",
+countHint:"Concentre-toi sur une seule couleur, compte-la… ignore le reste",countWatch:"Compte les balles {color}",
+countHowMany:"Combien de balles {color} ?",countAnswer:"Il y en avait {n}",
 deckLearn:"Apprends ceci — révisions espacées à venir",deckRecall:"Tu te souviens du sens ?",reveal:"Révéler",
 gradeForgot:"Oublié",gradeHard:"Difficile",gradeGood:"Bien",gradeEasy:"Facile",
 deckDone:"Révisions terminées",nextReview:"Prochaine révision dans {n} j",dueToday:"due aujourd'hui",
@@ -115,7 +127,7 @@ achFirst:"Premier pas",achFirstD:"Terminer un premier jeu",achStreak3:"Trois jou
 achStreak7:"Semaine complète",achStreak7D:"Jouer 7 jours de suite",achXp500:"500 XP",achXp500D:"Gagner 500 XP",
 achXp2000:"2000 XP",achXp2000D:"Gagner 2000 XP",achPerfect:"Précision parfaite",achPerfectD:"Un jeu à 100 %",
 achSchulte:"Œil rapide",achSchulteD:"Schulte en moins de 45 s",achDeck:"Longue rétention",achDeckD:"Réviser 20 cartes",
-achAll:"Explorateur",achAllD:"Jouer aux 12 jeux",achLevel5:"Niveau 5",achLevel5D:"Atteindre le niveau 5",
+achAll:"Explorateur",achAllD:"Jouer aux 14 jeux",achCups:"Chasseur d'or",achCupsD:"Trouver la balle dorée au niveau 9+",achLevel5:"Niveau 5",achLevel5D:"Atteindre le niveau 5",
 unlocked:"Succès débloqué : {n}",goalDone:"Objectif du jour atteint !",perGame:"Résultats des jeux",
 g_schulte:"Nombres Schulte",g_schulte_d:"Trouve 1 puis 2 puis 3… dans l'ordre, vite",
 g_numbers:"Mémoire des nombres",g_numbers_d:"Mémorise par petits groupes et rappelle",
@@ -125,6 +137,8 @@ g_sequence:"Séquence d'étoiles",g_sequence_d:"Observe la séquence et répète
 g_nback:"N-Back",g_nback_d:"Même position qu'il y a combien de pas ?",
 g_stroop:"Stroop",g_stroop_d:"La couleur te trompe — concentre-toi",
 g_odd:"Œil de faucon",g_odd_d:"Une tuile diffère par un petit détail… trouve-la",
+g_cups:"Gobelet doré",g_cups_d:"25 gobelets, une balle dorée — suis-la et choisis",
+g_count:"Compte la couleur",g_count_d:"Compte une couleur parmi les balles, ignore le gris",
 g_matrix:"Puzzle de motifs",g_matrix_d:"Découvre la règle et la pièce manquante",
 g_logic:"Cerveau en marche",g_logic_d:"Suites, calcul mental et logique rapide",
 g_cards:"Paires de cartes",g_cards_d:"Retourne et apparie de mémoire",
@@ -161,6 +175,11 @@ seqRepeat:"Repeat the same sequence",matchBtn:"Same as before? MATCH",nbackHint:
 stroopHint:"Tap the ink color, not the word!",oddHint:"One tile is different… eagle eye!",
 matrixHint:"Which piece is missing?",logicHint:"Switch your brain on — pick the right answer",
 cardsHint:"Match every pair",moves:"moves",pairs:"pairs",
+cupsHint:"One golden ball hides under a cup — track it, no blinking!",cupsWatch:"Ball under cup {n}… focus",
+cupsShuffle:"Track the cup with your eyes…",cupsPick:"Where is the ball? Pick the cup number",cupsFound:"Found it! Eagle eye 🦅",
+cupsMissed:"It was under cup {n}",cupsTier:"Tier {a}/6",impossible:"IMPOSSIBLE 🔥",cupsCount:"{n} cups",
+countHint:"Focus on one color only, count it… ignore the rest",countWatch:"Count the {color} balls",
+countHowMany:"How many {color} balls were there?",countAnswer:"There were {n}",
 deckLearn:"Learn this — spaced reviews will bring it back",deckRecall:"Remember its meaning?",reveal:"Reveal",
 gradeForgot:"Forgot",gradeHard:"Hard",gradeGood:"Good",gradeEasy:"Easy",
 deckDone:"Reviews done",nextReview:"Next review in {n} day(s)",dueToday:"due today",
@@ -174,7 +193,7 @@ achFirst:"First step",achFirstD:"Finish a first game",achStreak3:"Three days",ac
 achStreak7:"Full week",achStreak7D:"Play 7 days in a row",achXp500:"500 XP",achXp500D:"Earn 500 XP",
 achXp2000:"2000 XP",achXp2000D:"Earn 2000 XP",achPerfect:"Perfect accuracy",achPerfectD:"A game at 100%",
 achSchulte:"Fast eye",achSchulteD:"Schulte under 45 seconds",achDeck:"Long memory",achDeckD:"Review 20 cards",
-achAll:"Explorer",achAllD:"Play all 12 games",achLevel5:"Level 5",achLevel5D:"Reach level 5",
+achAll:"Explorer",achAllD:"Play all 14 games",achCups:"Gold hunter",achCupsD:"Find the golden ball at level 9+",achLevel5:"Level 5",achLevel5D:"Reach level 5",
 unlocked:"Achievement: {n}",goalDone:"Daily goal complete!",perGame:"Game results",
 g_schulte:"Schulte numbers",g_schulte_d:"Find 1 then 2 then 3… in order, fast",
 g_numbers:"Number memory",g_numbers_d:"Memorize in small chunks and recall",
@@ -184,6 +203,8 @@ g_sequence:"Star sequence",g_sequence_d:"Watch the sequence and repeat it",
 g_nback:"N-Back",g_nback_d:"Same spot how many steps ago? Deep focus",
 g_stroop:"Stroop",g_stroop_d:"Ink color tricks you — focus and pick right",
 g_odd:"Eagle eye",g_odd_d:"One tile differs by a tiny detail… find it",
+g_cups:"Golden Cup",g_cups_d:"25 cups, one golden ball — track it, pick the number",
+g_count:"Count the Color",g_count_d:"Count one color among the balls, ignore the gray",
 g_matrix:"Pattern puzzle",g_matrix_d:"Find the grid rule and missing piece",
 g_logic:"Brain switch-on",g_logic_d:"Sequences, mental math, quick logic",
 g_cards:"Card match",g_cards_d:"Flip and match pairs from memory",
@@ -213,7 +234,7 @@ const COLORS=[{id:"red",hex:"#e5484d",ar:"أحمر",fr:"Rouge",en:"Red"},
 {id:"orange",hex:"#f07f13",ar:"برتقالي",fr:"Orange",en:"Orange"},
 {id:"pink",hex:"#ef6fb0",ar:"وردي",fr:"Rose",en:"Pink"}];
 const GAMES=[
-{id:"schulte",ico:"🔢",cat:"focus",skill:"focus"},{id:"odd",ico:"🦅",cat:"focus",skill:"detail"},
+{id:"schulte",ico:"🔢",cat:"focus",skill:"focus"},{id:"odd",ico:"🦅",cat:"focus",skill:"detail"},{id:"cups",ico:"🏆",cat:"focus",skill:"detail"},{id:"count",ico:"🟣",cat:"focus",skill:"detail"},
 {id:"stroop",ico:"🎨",cat:"focus",skill:"focus"},{id:"nback",ico:"🧭",cat:"focus",skill:"focus"},
 {id:"numbers",ico:"🧩",cat:"memory",skill:"memory"},{id:"words",ico:"📝",cat:"memory",skill:"memory"},
 {id:"visual",ico:"▦",cat:"memory",skill:"memory"},{id:"sequence",ico:"✦",cat:"memory",skill:"memory"},
@@ -227,7 +248,8 @@ const ACH=[{id:"first",ico:"🌱",k:"achFirst"},{id:"streak3",ico:"🔥",k:"achS
 {id:"streak7",ico:"🏆",k:"achStreak7"},{id:"xp500",ico:"⭐",k:"achXp500"},
 {id:"xp2000",ico:"💎",k:"achXp2000"},{id:"perfect",ico:"🎯",k:"achPerfect"},
 {id:"schulte",ico:"👁️",k:"achSchulte"},{id:"deck",ico:"♾️",k:"achDeck"},
-{id:"all",ico:"🗺️",k:"achAll"},{id:"level5",ico:"👑",k:"achLevel5"}];
+{id:"all",ico:"🗺️",k:"achAll"},{id:"level5",ico:"👑",k:"achLevel5"},
+{id:"cups",ico:"🥇",k:"achCups"}];
 
 /* ================= state ================= */
 const KEY="ng7mind.v1";
@@ -837,6 +859,7 @@ function checkAchievements(ctx={}){
   if(S.reviews>=20)unlock("deck");
   if(GAMES.every(g=>S.games[g.id]&&S.games[g.id].plays>0))unlock("all");
   if(overallLevel()>=5)unlock("level5");
+  if(ctx.game==="cups"&&ctx.cupsLevel>=9&&ctx.acc>=67)unlock("cups");
   return got;
 }
 function finishGame(res){
@@ -858,13 +881,13 @@ function finishGame(res){
   S.xp+=xp;
   const skill=GAMES.find(g=>g.id===id).skill;
   S.skills[skill]=(S.skills[skill]||0)+xp;
-  if(["schulte","stroop","odd","logic"].includes(id))
+  if(["schulte","stroop","odd","logic","cups","count"].includes(id))
     S.skills.speed=(S.skills.speed||0)+Math.round(xp*.5);
   const dk=todayKey(),day=S.days[dk]||(S.days[dk]={xp:0,sec:0,sessions:0});
   const goalBefore=day.xp;day.xp+=xp;day.sec+=sec;day.sessions++;
   S.history.push({ts:Date.now(),game:id,xp,acc,score,sec});
   if(S.history.length>400)S.history=S.history.slice(-400);
-  const newAch=checkAchievements({acc,game:id,sec:res.sec||sec});
+  const newAch=checkAchievements({acc,game:id,sec:res.sec||sec,cupsLevel:res.cupsLevel||0});
   saveNow();applyLang();
   sndWin();buzz([25,40,25]);
   const isLast=session&&session.idx>=session.list.length-1;
@@ -1503,7 +1526,354 @@ GAME_FN.logic=()=>{
   playRound();
 };
 
-/* --- 12 Spaced deck + memory palace --- */
+/* --- 13 Golden Cup (reel DhIRUF7ODyT: 25 cups, 1 golden ball,
+   6 difficulty tiers, pick the cup number before the reveal) ---
+   Slot numbers are FIXED to positions (numbers moving with cups would
+   make tracking trivial). Ball identity is tracked logically through
+   every swap; reveal always matches the logical position. */
+function cupConfig(level){
+  const cups=[6,9,9,12,12,16,16,20,20,25][level-1];
+  const cols=cups<=9?3:cups<=16?4:5;
+  return {cups,cols,rows:Math.ceil(cups/cols),
+    swaps:[5,7,9,11,13,16,19,23,27,34][level-1],
+    dur:[620,560,520,480,440,400,360,320,285,240][level-1],
+    simul:level>=7,tier:Math.ceil(level*6/10)};
+}
+function cupPlan(cups,cols,swaps,simul,rnd){
+  rnd=rnd||Math.random;
+  const at=Array.from({length:cups},(_,i)=>i); // at[slot]=cup id
+  const dist=(a,b)=>Math.abs(a%cols-b%cols)+
+    Math.abs(Math.floor(a/cols)-Math.floor(b/cols));
+  const steps=[];let prevKey="";
+  const pickPair=used=>{
+    for(let tries=0;tries<24;tries++){
+      const a=Math.floor(rnd()*cups);if(used.has(a))continue;
+      const near=Array.from({length:cups},(_,i)=>i)
+        .filter(i=>i!==a&&!used.has(i))
+        .sort((x,y)=>dist(a,x)-dist(a,y)).slice(0,6);
+      if(!near.length)continue;
+      const b=near[Math.floor(rnd()*near.length)];
+      const key=Math.min(a,b)+"-"+Math.max(a,b);
+      if(key===prevKey&&tries<18)continue;
+      return [a,b,key];
+    }
+    return null;
+  };
+  let done=0;
+  while(done<swaps){
+    const used=new Set(),step=[];
+    const p1=pickPair(used);if(!p1)break;
+    step.push([p1[0],p1[1]]);used.add(p1[0]);used.add(p1[1]);prevKey=p1[2];done++;
+    if(simul&&done<swaps&&steps.length%2===1){
+      const p2=pickPair(used);
+      if(p2){step.push([p2[0],p2[1]]);prevKey=p2[2];done++}
+    }
+    step.forEach(([a,b])=>{[at[a],at[b]]=[at[b],at[a]]});
+    steps.push(step);
+  }
+  return {steps,at};
+}
+GAME_FN.cups=()=>{
+  const cfg=cupConfig(G.level),rounds=3;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let round=0,hits=0,score=0,combo=0;
+  const tierTxt=G.level>=10?t("impossible"):t("cupsTier",{a:cfg.tier});
+  function playRound(){
+    round++;
+    const ballCup=ri(0,cfg.cups-1);
+    const cupAt=Array.from({length:cfg.cups},(_,i)=>i);
+    const slotOf=Array.from({length:cfg.cups},(_,i)=>i);
+    let phase="show",chosen=-1;
+    G.debugPhase=phase;G.debugBallSlot=slotOf[ballCup];
+    G.debugCups={cups:cfg.cups,swaps:cfg.swaps,level:G.level,tier:cfg.tier};
+    hud([{txt:t("round")+" "+round+"/"+rounds,id:"hudRound"},
+         {txt:"🏆 "+t("cupsCount",{n:cfg.cups})+" · "+tierTxt},
+         {txt:"🎯 "+hits,id:"hudHits"}]);
+    const cellW=100/cfg.cols,cellH=100/cfg.rows;
+    stage(`<div class="stageCard glass">
+      <div class="muted" style="margin-bottom:6px">${t("cupsHint")}</div>
+      <div class="bigPrompt" id="cupPrompt" style="min-height:34px"></div>
+      <div class="cupBoard" id="cupBoard" dir="ltr"
+        style="aspect-ratio:${cfg.cols}/${cfg.rows}">
+        <div class="goldBall" id="goldBall" style="width:${cellW}%;height:${cellH}%">
+          <div class="goldBallIn"></div></div>
+        ${Array.from({length:cfg.cups},(_,i)=>`
+        <button class="cup" type="button" data-cup="${i}" data-slot="${i}"
+          style="width:${cellW}%;height:${cellH}%">
+          <span class="cupInner"><span class="cupRim"></span><span class="cupBody"></span></span>
+        </button>`).join("")}
+        ${Array.from({length:cfg.cups},(_,i)=>`
+        <span class="slotNum" style="width:${cellW}%;height:${cellH}%;
+          transform:translate(${(i%cfg.cols)*100}%,${Math.floor(i/cfg.cols)*100}%)">${i+1}</span>`).join("")}
+      </div></div>`);
+    const board=$("#cupBoard"),prompt=$("#cupPrompt"),ball=$("#goldBall");
+    const cupEls=$$("#cupBoard .cup");
+    const pos=slot=>[slot%cfg.cols,Math.floor(slot/cfg.cols)];
+    const place=(el,col,row)=>{el.style.transform=
+      `translate(${col*100}%,${row*100}%)`};
+    cupEls.forEach((el,i)=>place(el,...pos(i)));
+    const placeBall=()=>place(ball,...pos(slotOf[ballCup]));
+    placeBall();
+    const setPhase=p=>{phase=p;G.debugPhase=p};
+    const promptTo=txt=>{prompt.textContent=txt};
+    /* show: ball revealed under its cup, then cup lowers over it */
+    promptTo(t("cupsWatch",{n:slotOf[ballCup]+1}));
+    cupEls[ballCup].classList.add("lifted");
+    after(1600,()=>{
+      cupEls[ballCup].classList.remove("lifted");
+      after(560,()=>{
+        ball.classList.add("hiddenBall");
+        setPhase("shuffle");promptTo(t("cupsShuffle"));
+        shuffleCups();
+      });
+    });
+    function shuffleCups(){
+      const plan=cupPlan(cfg.cups,cfg.cols,cfg.swaps,cfg.simul);
+      const speed=window.__NG7_SPEED__||1;
+      const dur=cfg.dur*(reduced?1.55:1)/speed;
+      let stepI=0,stepT=0,last=performance.now();
+      const arcAmp=reduced?.1:.3;
+      function frame(now){
+        if(G.dead||G.finished||!document.body.contains(board))return;
+        const dt=Math.min(64,now-last);last=now;
+        if(G.paused){requestAnimationFrame(frame);return}
+        stepT+=dt;
+        const step=plan.steps[stepI];
+        const f=clamp(stepT/dur,0,1);
+        const e=f*f*f*(f*(f*6-15)+10); // smootherstep, no rebound
+        const arc=Math.sin(Math.PI*f)*arcAmp;
+        step.forEach(([sa,sb],pi)=>{
+          const ca=cupAt[sa],cb=cupAt[sb];
+          const [ax,ay]=pos(sa),[bx,by]=pos(sb);
+          const dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy)||1;
+          const px=-dy/len*arc,py=dx/len*arc;
+          const elA=cupEls[ca],elB=cupEls[cb];
+          place(elA,ax+dx*e+px,ay+dy*e+py);
+          place(elB,bx-dx*e-px,by-dy*e-py);
+          const lift=Math.sin(Math.PI*f);
+          elA.firstElementChild.style.transform=`scale(${1+.1*lift})`;
+          elB.firstElementChild.style.transform=`scale(${1-.07*lift})`;
+          elA.style.zIndex=5+pi;elB.style.zIndex=4;
+        });
+        if(f>=1){
+          step.forEach(([sa,sb])=>{
+            const ca=cupAt[sa],cb=cupAt[sb];
+            cupAt[sa]=cb;cupAt[sb]=ca;slotOf[ca]=sb;slotOf[cb]=sa;
+            cupEls[ca].dataset.slot=sb;cupEls[cb].dataset.slot=sa;
+            place(cupEls[ca],...pos(sb));place(cupEls[cb],...pos(sa));
+            cupEls[ca].firstElementChild.style.transform="";
+            cupEls[cb].firstElementChild.style.transform="";
+            cupEls[ca].style.zIndex="";cupEls[cb].style.zIndex="";
+          });
+          G.debugBallSlot=slotOf[ballCup];
+          stepI++;stepT=0;
+          if(stepI>=plan.steps.length){
+            setPhase("pick");promptTo(t("cupsPick"));
+            board.classList.add("picking");buzz(14);
+            return;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    cupEls.forEach(el=>el.onclick=()=>{
+      if(phase!=="pick"||G.paused||G.finished||chosen>=0)return;
+      chosen=+el.dataset.slot;setPhase("reveal");
+      board.classList.remove("picking");
+      const ballSlot=slotOf[ballCup],ok=chosen===ballSlot;
+      placeBall();ball.classList.remove("hiddenBall");
+      el.classList.add("lifted");
+      if(ok){
+        hits++;combo++;score+=60+G.level*26+combo*15;
+        promptTo(t("cupsFound"));sndGood();buzz([18,40,18]);
+        ball.classList.add("glow");burstAtEl(el,20);
+        setHud("hudHits","🎯 "+hits,true);
+      }else{
+        combo=0;promptTo(t("cupsMissed",{n:ballSlot+1}));
+        sndBad();buzz(42);el.classList.add("wrongCup");
+        after(520,()=>{cupEls[ballCup].classList.add("lifted");
+          ball.classList.add("glow")});
+      }
+      after(ok?1250:1750,()=>{
+        if(round<rounds)playRound();
+        else finishGame({score,acc:hits/rounds*100,correct:hits,total:rounds,
+          cupsLevel:G.level,
+          detail:"🏆 "+hits+"/"+rounds+" · "+t("cupsCount",{n:cfg.cups})+" · "+tierTxt});
+      });
+    });
+  }
+  playRound();
+};
+
+/* --- 14 Count the Color (reel DhN3MXFxWtp, Sukun: among many balls
+   focus on ONE color — count the purple, ignore the gray) ---
+   Selective-attention counting: fixed set of drifting glass balls in
+   an arena for a timed window, then they fade and you answer how
+   many of the target color there were. Reveal chains through them. */
+function countConfig(level){
+  return {total:[14,18,22,26,30,34,38,42,46,52][level-1],
+    speed:[42,54,66,78,90,102,114,128,142,158][level-1], // px/s
+    observe:[9000,9000,8500,8500,8000,8000,7500,7500,7000,6500][level-1],
+    otherColors:level<=3?0:level<=6?2:level<=8?3:4,
+    nearShade:level>=7};
+}
+const COUNT_NEAR={red:"#e5737a",blue:"#6aa9f5",yellow:"#f7d354",
+  purple:"#b07fe8",orange:"#f59a4a",pink:"#f28fc0"};
+function countRoundGen(level,rnd){
+  rnd=rnd||Math.random;
+  const cfg=countConfig(level);
+  const target=COLORS[Math.floor(rnd()*COLORS.length)];
+  const minT=Math.max(3,Math.round(cfg.total*.22));
+  const maxT=Math.round(cfg.total*.45);
+  const targetCount=minT+Math.floor(rnd()*(maxT-minT+1));
+  const others=shuffle(COLORS.filter(c=>c.id!==target.id))
+    .slice(0,cfg.otherColors);
+  const balls=[];
+  for(let i=0;i<cfg.total;i++){
+    if(i<targetCount)balls.push({colorId:target.id,isTarget:true});
+    else if(others.length&&rnd()<.55){
+      const c=others[Math.floor(rnd()*others.length)];
+      balls.push({colorId:c.id,isTarget:false});
+    }else if(cfg.nearShade&&rnd()<.4){
+      balls.push({colorId:target.id+"-near",isTarget:false});
+    }else balls.push({colorId:"gray",isTarget:false});
+  }
+  return {cfg,target,targetCount,balls:shuffle(balls)};
+}
+GAME_FN.count=()=>{
+  const rounds=3,reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let round=0,hits=0,score=0,combo=0;
+  const colorName=c=>c[S.settings.lang]||c.en;
+  const hexOf=id=>id==="gray"?"#9aa2b5":id.endsWith("-near")?
+    COUNT_NEAR[id.slice(0,-5)]:(COLORS.find(c=>c.id===id)||{}).hex||"#ccc";
+  function playRound(){
+    round++;
+    const gen=countRoundGen(G.level);
+    const {cfg,target,targetCount}=gen;
+    let phase="watch",answered=false;
+    G.debugPhase=phase;G.debugCount=targetCount;G.debugColor=target.id;
+    hud([{txt:t("round")+" "+round+"/"+rounds,id:"hudRound"},
+         {txt:"🎨 "+colorName(target),cls:"combo"},
+         {txt:"🎯 "+hits,id:"hudHits"}]);
+    stage(`<div class="stageCard glass">
+      <div class="muted" style="margin-bottom:6px">${t("countHint")}</div>
+      <div class="bigPrompt" id="countPrompt" style="min-height:34px"></div>
+      <div class="timerBar"><div class="timerFill" id="tFill" style="width:100%"></div></div>
+      <div class="ballArena" id="ballArena" dir="ltr"></div>
+      <div id="countOpts"></div>
+    </div>`);
+    const arena=$("#ballArena"),prompt=$("#countPrompt");
+    prompt.innerHTML=`${esc(t("countWatch",{color:colorName(target)}))}
+      <span class="colorDot" style="background:${target.hex}"></span>`;
+    const W=arena.clientWidth||340,H=arena.clientHeight||360;
+    const speedScale=(reduced?.45:1)*(window.__NG7_SPEED__||1);
+    const balls=gen.balls.map((b,i)=>{
+      const el=document.createElement("div");
+      el.className="driftBall"+(b.isTarget?" isTarget":"");
+      const r=13+Math.random()*7; // radius px
+      el.style.width=el.style.height=(r*2)+"px";
+      el.style.background=`radial-gradient(circle at 34% 28%,
+        rgba(255,255,255,.92),${hexOf(b.colorId)} 42%,rgba(0,0,0,.42) 115%)`;
+      el.innerHTML=`<span class="ballNum"></span>`;
+      arena.appendChild(el);
+      const ang=Math.random()*Math.PI*2;
+      const sp=cfg.speed*(0.75+Math.random()*.5)*speedScale;
+      return {...b,el,r,
+        x:r+Math.random()*(W-2*r),y:r+Math.random()*(H-2*r),
+        vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp};
+    });
+    const draw=()=>balls.forEach(b=>{b.el.style.transform=
+      `translate(${b.x-b.r}px,${b.y-b.r}px)`});
+    draw();
+    let last=performance.now(),elapsed=0;
+    const observeMs=cfg.observe/(window.__NG7_SPEED__||1);
+    function frame(now){
+      if(G.dead||G.finished||!document.body.contains(arena))return;
+      const dtMs=Math.min(50,now-last);last=now;
+      if(G.paused){requestAnimationFrame(frame);return}
+      const dt=dtMs/1000;
+      if(phase==="watch"){
+        elapsed+=dtMs;
+        const f=$("#tFill");
+        if(f)f.style.width=clamp(100-elapsed/observeMs*100,0,100)+"%";
+        for(const b of balls){
+          b.x+=b.vx*dt;b.y+=b.vy*dt;
+          if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)}
+          if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}
+          if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)}
+          if(b.y>H-b.r){b.y=H-b.r;b.vy=-Math.abs(b.vy)}
+        }
+        /* gentle elastic separation: balls never merge into one blob,
+           so the count stays humanly readable */
+        for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){
+          const a=balls[i],b=balls[j];
+          let dx=b.x-a.x,dy=b.y-a.y;
+          const min=a.r+b.r,d2=dx*dx+dy*dy;
+          if(d2>0&&d2<min*min){
+            const d=Math.sqrt(d2),push=(min-d)/2;dx/=d;dy/=d;
+            a.x-=dx*push;a.y-=dy*push;b.x+=dx*push;b.y+=dy*push;
+            const rvx=b.vx-a.vx,rvy=b.vy-a.vy,dot=rvx*dx+rvy*dy;
+            if(dot<0){a.vx+=dot*dx;a.vy+=dot*dy;b.vx-=dot*dx;b.vy-=dot*dy}
+          }
+        }
+        draw();
+        if(elapsed>=observeMs){askCount();return}
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    function askCount(){
+      phase="answer";G.debugPhase=phase;
+      arena.classList.add("faded");
+      prompt.innerHTML=`${esc(t("countHowMany",{color:colorName(target)}))}
+        <span class="colorDot" style="background:${target.hex}"></span>`;
+      const opts=new Set([targetCount]);
+      while(opts.size<4){
+        const d=targetCount+ri(-4,4);
+        if(d>=1&&d<=cfg.total)opts.add(d);
+      }
+      $("#countOpts").innerHTML=`<div class="optGrid" id="opts">
+        ${shuffle([...opts]).map(n=>
+          `<button class="opt glass" data-v="${n}" type="button">${n}</button>`).join("")}
+      </div>`;
+      stagger($("#opts"),".opt");
+      $$("#opts .opt").forEach(btn=>btn.onclick=()=>{
+        if(answered||G.paused||G.finished)return;answered=true;
+        phase="reveal";G.debugPhase=phase;
+        const ok=+btn.dataset.v===targetCount;
+        btn.classList.add(ok?"right":"wrong");
+        $$("#opts .opt").forEach(x=>{
+          if(+x.dataset.v===targetCount)x.classList.add("right")});
+        arena.classList.remove("faded");arena.classList.add("revealed");
+        /* chain through target balls in sequence, numbering them */
+        let n=0;
+        balls.forEach(b=>{
+          if(b.isTarget){n++;const num=n;
+            setTimeout(()=>{b.el.classList.add("counted");
+              b.el.querySelector(".ballNum").textContent=num},
+              reduced?0:num*95);
+          }else b.el.classList.add("dimmed");
+        });
+        if(ok){hits++;combo++;score+=55+G.level*24+combo*14;
+          prompt.textContent=t("correct")+" "+t("countAnswer",{n:targetCount});
+          sndGood();buzz([18,40,18]);burstAtEl(arena,18);
+          setHud("hudHits","🎯 "+hits,true);
+        }else{combo=0;
+          prompt.textContent=t("wrong")+" — "+t("countAnswer",{n:targetCount});
+          sndBad();buzz(42)}
+        after(1900,()=>{
+          if(round<rounds)playRound();
+          else finishGame({score,acc:hits/rounds*100,correct:hits,total:rounds,
+            detail:"🎨 "+hits+"/"+rounds+" · "+colorName(target)});
+        });
+      });
+    }
+  }
+  playRound();
+};
+
+/* --- 15 Spaced deck + memory palace --- */
 function gradeCard(card,grade){
   const day=864e5;let days;
   if(grade==="forgot"){card.step=0;days=0}
@@ -1648,7 +2018,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 }
 window.__NG7MIND_TEST__={
   state:()=>S,I18N,GAMES,INTERVALS,startGame,startDaily,buildPlaylist,logicQuestion,matrixRound,oddRound,
-  gradeCard,finishGame,showView,
+  gradeCard,finishGame,showView,cupConfig,cupPlan,countConfig,countRoundGen,
   setSetting:(k,v)=>{S.settings[k]=v;saveNow();applyLang()},
   game:()=>G
 };

@@ -295,3 +295,71 @@ button{transition:transform .16s cubic-bezier(.22,.75,.25,1)}
 .statChip.glow,.hudChip.combo{animation:flameGlow 1.6s ease-in-out infinite}
 @keyframes comboPulse{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
 .comboPulse{animation:comboPulse .4s cubic-bezier(.22,.75,.25,1)}
+
+/* ---- Golden Cup (v4 reel game): glass cups, golden ball ---- */
+.cupBoard{position:relative;max-width:min(440px,94vw);margin:6px auto 4px}
+.cup{position:absolute;left:0;top:0;z-index:2;padding:2.5%;will-change:transform;
+  transition:none;-webkit-tap-highlight-color:transparent}
+.cup:active{transform:none}
+.cupInner{position:relative;display:block;width:100%;height:100%;will-change:transform}
+.cupBody{position:absolute;left:9%;right:9%;top:16%;bottom:4%;display:block;
+  clip-path:polygon(4% 0,96% 0,80% 100%,20% 100%);
+  background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 38%,
+    rgba(170,180,200,.16) 62%,rgba(255,255,255,.05));
+  box-shadow:inset 0 0 18px rgba(220,228,245,.25);
+  transition:transform .45s cubic-bezier(.22,.75,.25,1)}
+.cupBody::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 18%,rgba(255,255,255,.38) 34%,
+    transparent 52%,rgba(255,255,255,.14) 72%,transparent 88%)}
+.cupRim{position:absolute;left:6%;right:6%;top:8%;height:15%;display:block;border-radius:50%;
+  border:2px solid rgba(238,242,250,.75);
+  background:radial-gradient(ellipse at 50% 42%,rgba(10,12,18,.92) 52%,rgba(200,208,226,.28) 78%,rgba(238,242,250,.5));
+  box-shadow:0 0 10px rgba(215,222,238,.28),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .45s cubic-bezier(.22,.75,.25,1)}
+.cup.lifted .cupBody{transform:translateY(-52%) scale(.94)}
+.cup.lifted .cupRim{transform:translateY(-52%) scale(.94)}
+.cupBoard.picking .cup{cursor:pointer}
+.cupBoard.picking .cupInner{animation:cupReady .5s cubic-bezier(.22,.75,.25,1) both}
+@keyframes cupReady{from{transform:scale(.94)}to{transform:scale(1)}}
+.cupBoard.picking .cup:active .cupInner{transform:scale(.92)}
+.cup.wrongCup .cupBody{background:linear-gradient(160deg,rgba(255,150,150,.4),
+  rgba(255,120,120,.1) 45%,rgba(170,180,200,.12))}
+.slotNum{position:absolute;left:0;top:0;z-index:6;pointer-events:none;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:1.5%;
+  font-size:clamp(10px,3vw,14px);font-weight:800;color:rgba(226,232,245,.82);
+  text-shadow:0 1px 5px #000,0 0 8px rgba(0,0,0,.9)}
+.goldBall{position:absolute;left:0;top:0;z-index:1;pointer-events:none;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:5%;
+  transition:opacity .25s}
+.goldBall.hiddenBall{opacity:0}
+.goldBallIn{width:44%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff6d8,#ffd95e 34%,#e8a81c 68%,#9a6408);
+  box-shadow:0 0 16px rgba(255,205,70,.55),inset 0 -5px 10px rgba(120,70,0,.55)}
+.goldBall.glow .goldBallIn{animation:ballGlow .7s cubic-bezier(.22,.75,.25,1) both}
+@keyframes ballGlow{0%{transform:scale(.7)}55%{transform:scale(1.22)}
+  100%{transform:scale(1.08);box-shadow:0 0 34px rgba(255,210,80,.95),
+  inset 0 -5px 10px rgba(120,70,0,.55)}}
+@media(prefers-reduced-motion:reduce){
+  .cupBody,.cupRim{transition-duration:.15s}
+  .cupBoard.picking .cupInner,.goldBall.glow .goldBallIn{animation:none}
+}
+
+/* ---- Count the Color (v4 reel game): drifting glass balls ---- */
+.ballArena{position:relative;height:min(56dvh,430px);min-height:320px;
+  max-width:min(440px,94vw);margin:4px auto;border-radius:22px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.05),transparent 60%);
+  border:1px solid rgba(220,226,240,.16)}
+.driftBall{position:absolute;left:0;top:0;border-radius:50%;will-change:transform;
+  box-shadow:inset 0 -6px 12px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.5);
+  transition:opacity .45s cubic-bezier(.22,.75,.25,1),filter .45s}
+.ballArena.faded .driftBall{opacity:.14;filter:grayscale(.85)}
+.ballArena.revealed .driftBall.dimmed{opacity:.22;filter:grayscale(.7)}
+.driftBall.counted{box-shadow:0 0 22px rgba(240,245,255,.75),
+  inset 0 -6px 12px rgba(0,0,0,.4);z-index:3}
+.ballNum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:900;color:#fff;text-shadow:0 1px 6px #000;opacity:0;
+  transition:opacity .3s}
+.driftBall.counted .ballNum{opacity:1}
+.colorDot{display:inline-block;width:20px;height:20px;border-radius:50%;
+  vertical-align:-3px;margin-inline-start:8px;
+  box-shadow:inset 0 -4px 8px rgba(0,0,0,.45),0 0 12px rgba(240,245,255,.35)}
