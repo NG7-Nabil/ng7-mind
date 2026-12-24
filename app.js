@@ -381,60 +381,84 @@ document.addEventListener("pointerdown",e=>{
     m=Math.hypot(dx,dy)||1;o.st.vx+=dx/m*1.5;o.st.vy+=dy/m*1.5},i*26));
 },{passive:true});
 
-/* ================= navigation + finger-drag pill ================= */
-let curView="home";
-function showView(name){
-  curView=name;
-  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
-  $$("#pillbar .tab").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
-  $("#pillbar").style.display=name==="game"?"none":"flex";
-  starEnergy=name==="game"?.35:1; // calm during gameplay
-  if(name==="home")renderHome();
-  if(name==="games")renderGames();
-  if(name==="progress")renderProgress();
-  if(name==="settings")renderSettings();
-  requestAnimationFrame(()=>positionPill(true));
-  scrollTo({top:0,behavior:"instant"});
+/* ================= navigation + finger-drag pill =================
+   v3 (Nabil video 22:55 «القائمة ما تروح للمكان بسلاسة»): one rAF
+   animator drives the pill (transform only, interruptible from its
+   current position, smootherstep = chained grow/shrink feel, no
+   rebound); content chains out/in on the same clock (~380ms). No CSS
+   width/transform transition, no backdrop-blur repaint, geometry
+   cached per gesture. Tap glides to the NEAREST tab and settles
+   exactly centered; drag tracks 1:1 then snaps nearest to finger. */
+let curView="home",leaveTimer=0;
+let pillX=null,pillAnim=0,pillW=0;
+function setPillX(x){pillX=x;$("#pill").style.transform=`translateX(${x}px)`}
+function glidePill(target){
+  cancelAnimationFrame(pillAnim);
+  const from=pillX==null?target:pillX,dist=target-from;
+  if(Math.abs(dist)<.5){setPillX(target);return}
+  const dur=clamp(240+Math.abs(dist)*.55,260,420),t0=performance.now();
+  const step=now=>{const t=Math.min(1,(now-t0)/dur);
+    const e=t*t*t*(t*(t*6-15)+10); // smootherstep, direct, no overshoot
+    setPillX(from+dist*e);
+    if(t<1)pillAnim=requestAnimationFrame(step);else setPillX(target)};
+  pillAnim=requestAnimationFrame(step);
 }
 function positionPill(animate){
   const bar=$("#pillbar"),pill=$("#pill"),tab=bar.querySelector(".tab.active");
   if(!tab||bar.style.display==="none")return;
-  if(!animate)pill.classList.add("dragging");
-  pill.style.width=tab.offsetWidth+"px";
-  pill.style.transform=`translateX(${tab.offsetLeft-6}px)`;
-  pill.style.left="6px";
-  if(!animate)requestAnimationFrame(()=>pill.classList.remove("dragging"));
+  if(tab.offsetWidth!==pillW){pillW=tab.offsetWidth;pill.style.width=pillW+"px"}
+  const target=tab.offsetLeft-6;
+  if(animate)glidePill(target);
+  else{cancelAnimationFrame(pillAnim);setPillX(target)}
+}
+function showView(name){
+  const prev=$(".view.active"),next=$("#view-"+name);
+  curView=name;
+  /* render while still hidden: no visible layout churn mid-glide */
+  if(name==="home")renderHome();
+  if(name==="games")renderGames();
+  if(name==="progress")renderProgress();
+  if(name==="settings")renderSettings();
+  $$("#pillbar .tab").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+  $("#pillbar").style.display=name==="game"?"none":"flex";
+  starEnergy=name==="game"?.35:1; // calm during gameplay
+  scrollTo({top:0,behavior:"instant"});
+  clearTimeout(leaveTimer);
+  $$(".view.leaving").forEach(v=>v.classList.remove("leaving"));
+  if(prev&&prev!==next&&name!=="game"&&prev.id!=="view-game"){
+    prev.classList.remove("active");prev.classList.add("leaving");
+    leaveTimer=setTimeout(()=>prev.classList.remove("leaving"),190);
+  }else if(prev&&prev!==next)prev.classList.remove("active");
+  next.classList.remove("leaving");next.classList.add("active");
+  positionPill(true); // same frame as content: one chained motion
 }
 (function pillDrag(){
-  const bar=$("#pillbar"),pill=$("#pill");
-  let down=false,moved=false,startX=0,startPillX=0;
+  const bar=$("#pillbar");
+  let down=false,moved=false,startX=0,startPillX=0,offs=[],barLeft=0,tabW=0;
   bar.addEventListener("pointerdown",e=>{down=true;moved=false;startX=e.clientX;
     /* FOCUS lesson: a tap must GLIDE to the nearest tab, never teleport
-       under the finger. Record where the pill is; only a real drag moves
-       it, 1:1 relative to that start, from its current position. */
-    const m=/translateX\((-?[\d.]+)px\)/.exec(pill.style.transform||"");
-    startPillX=m?parseFloat(m[1]):0;
-    try{bar.setPointerCapture(e.pointerId)}catch(_){}});
-  bar.addEventListener("pointermove",e=>{if(down)move(e)});
-  function move(e){
-    if(Math.abs(e.clientX-startX)<=7)return; // still a tap: pill stays
-    if(!moved){moved=true;pill.classList.add("dragging");
-      $("#views").classList.add("pillPull")}
+       under the finger. Cache geometry once; only a real drag moves
+       the pill, 1:1 relative to where it is right now. */
     const tabs=$$("#pillbar .tab");
-    const w=tabs[0].offsetWidth;
-    const offs=tabs.map(tb=>tb.offsetLeft-6); // RTL: first tab is rightmost
-    const x=clamp(startPillX+(e.clientX-startX),
-      Math.min(...offs),Math.max(...offs));
-    pill.style.width=w+"px";pill.style.left="6px";
-    pill.style.transform=`translateX(${x}px)`;
-  }
+    offs=tabs.map(tb=>tb.offsetLeft-6);tabW=tabs[0].offsetWidth;
+    barLeft=bar.getBoundingClientRect().left;
+    startPillX=pillX==null?offs[0]:pillX;
+    try{bar.setPointerCapture(e.pointerId)}catch(_){}});
+  bar.addEventListener("pointermove",e=>{
+    if(!down||Math.abs(e.clientX-startX)<=7)return; // still a tap
+    if(!moved){moved=true;cancelAnimationFrame(pillAnim);
+      startX=e.clientX;startPillX=pillX==null?offs[0]:pillX;
+      $("#views").classList.add("pillPull")}
+    setPillX(clamp(startPillX+(e.clientX-startX),
+      Math.min(...offs),Math.max(...offs)));
+  });
   function end(e){
-    if(!down)return;down=false;pill.classList.remove("dragging");
+    if(!down)return;down=false;
     $("#views").classList.remove("pillPull");
-    const tabs=$$("#pillbar .tab"),r=bar.getBoundingClientRect();
+    const tabs=$$("#pillbar .tab");
     let best=tabs[0],bd=1e9;
-    for(const tb of tabs){const c=r.left+tb.offsetLeft+tb.offsetWidth/2;
-      const d=Math.abs(c-e.clientX);if(d<bd){bd=d;best=tb}}
+    tabs.forEach((tb,i)=>{const c=barLeft+offs[i]+6+tabW/2;
+      const d=Math.abs(c-e.clientX);if(d<bd){bd=d;best=tb}});
     if(best.dataset.view!==curView||moved)showView(best.dataset.view);
     else positionPill(true);
   }

@@ -20,7 +20,7 @@ button:active{transform:scale(.97)}
 .glass{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(190,198,214,.06));
   border:1px solid rgba(220,226,240,.28);border-radius:22px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -12px 24px rgba(160,170,190,.06),0 10px 30px rgba(0,0,0,.55);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+}
 .glass-chip{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.4px;
   background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
   border:1px solid rgba(220,226,240,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
@@ -42,7 +42,10 @@ button:active{transform:scale(.97)}
 #views{position:relative;z-index:2;max-width:760px;margin:0 auto;
   padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 108px)}
 .view{display:none}
-.view.active{display:block;animation:viewIn .32s cubic-bezier(.2,.8,.25,1)}
+.view.active{display:block;position:relative;z-index:2}
+.view.leaving{display:block;position:absolute;left:16px;right:16px;top:8px;z-index:1;
+  pointer-events:none;animation:chainOut .18s cubic-bezier(.22,.75,.25,1) forwards}
+@keyframes chainOut{to{opacity:0;transform:translateY(-6px) scale(.97)}}
 @keyframes viewIn{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
 .viewTitle{font-size:26px;font-weight:800;margin:10px 2px 14px;letter-spacing:.2px}
 .panel{padding:16px;margin:0 0 14px}
@@ -219,11 +222,11 @@ textarea.ioBox{width:100%;min-height:74px;border-radius:16px;padding:11px;color:
 #pillbar{position:fixed;z-index:10;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);
   left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 26px));
   display:flex;padding:6px;border-radius:999px;touch-action:none}
-#pill{position:absolute;top:6px;bottom:6px;border-radius:999px;pointer-events:none;
+#pillbar{background:linear-gradient(145deg,rgba(38,42,52,.92),rgba(14,16,22,.92))}
+#pill{position:absolute;top:6px;bottom:6px;left:6px;border-radius:999px;pointer-events:none;
   background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.10));
   border:1px solid rgba(242,245,252,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 0 20px rgba(215,222,238,.22);
-  transition:transform .5s cubic-bezier(.3,.7,.2,1),width .5s cubic-bezier(.3,.7,.2,1)}
-#pill.dragging{transition:none}
+  will-change:transform}
 .tab{flex:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;
   padding:7px 0 5px;font-size:11.5px;font-weight:700;color:#a7adbb;transition:color .2s;border-radius:999px}
 .tab svg{width:22px;height:22px}
@@ -250,29 +253,29 @@ textarea.ioBox{width:100%;min-height:74px;border-radius:16px;padding:11px;color:
 }
 
 /* ---- chained motion: grow/shrink, staggered, linked (Nabil 22:21) ---- */
-@keyframes chainIn{0%{opacity:.15;transform:translateY(14px) scale(.94)}
+@keyframes chainIn{0%{opacity:.25;transform:translateY(10px) scale(.965)}
   60%{opacity:1}100%{opacity:1;transform:none}}
-.view.active>*{animation:chainIn .5s cubic-bezier(.22,.75,.25,1) both}
-.view.active>*:nth-child(2){animation-delay:.05s}
-.view.active>*:nth-child(3){animation-delay:.10s}
-.view.active>*:nth-child(4){animation-delay:.15s}
-.view.active>*:nth-child(5){animation-delay:.20s}
-.view.active>*:nth-child(6){animation-delay:.25s}
-.view.active>*:nth-child(7){animation-delay:.30s}
-.view.active>*:nth-child(8){animation-delay:.35s}
-.gameGrid .gameCard,.skillGrid .skillCard,.achGrid .ach{animation:chainIn .5s cubic-bezier(.22,.75,.25,1) both}
-.gameGrid .gameCard:nth-child(2n){animation-delay:.05s}
-.gameGrid .gameCard:nth-child(3n){animation-delay:.10s}
-.gameGrid .gameCard:nth-child(4n){animation-delay:.15s}
-.skillGrid .skillCard:nth-child(2){animation-delay:.05s}
-.skillGrid .skillCard:nth-child(3){animation-delay:.10s}
-.skillGrid .skillCard:nth-child(4){animation-delay:.15s}
-.skillGrid .skillCard:nth-child(5){animation-delay:.20s}
-.skillGrid .skillCard:nth-child(6){animation-delay:.25s}
+.view.active>*{animation:chainIn .38s cubic-bezier(.22,.75,.25,1) both}
+.view.active>*:nth-child(2){animation-delay:.035s}
+.view.active>*:nth-child(3){animation-delay:.07s}
+.view.active>*:nth-child(4){animation-delay:.105s}
+.view.active>*:nth-child(5){animation-delay:.14s}
+.view.active>*:nth-child(6){animation-delay:.175s}
+.view.active>*:nth-child(7){animation-delay:.21s}
+.view.active>*:nth-child(8){animation-delay:.245s}
+.gameGrid .gameCard,.skillGrid .skillCard,.achGrid .ach{animation:chainIn .38s cubic-bezier(.22,.75,.25,1) both}
+.gameGrid .gameCard:nth-child(2n){animation-delay:.035s}
+.gameGrid .gameCard:nth-child(3n){animation-delay:.07s}
+.gameGrid .gameCard:nth-child(4n){animation-delay:.105s}
+.skillGrid .skillCard:nth-child(2){animation-delay:.035s}
+.skillGrid .skillCard:nth-child(3){animation-delay:.07s}
+.skillGrid .skillCard:nth-child(4){animation-delay:.105s}
+.skillGrid .skillCard:nth-child(5){animation-delay:.14s}
+.skillGrid .skillCard:nth-child(6){animation-delay:.175s}
 @keyframes tileIn{0%{opacity:0;transform:scale(.55)}100%{opacity:1;transform:scale(1)}}
 .tile,.flipCard,.mCell,.seqPad,.nbackCell,.wordChip,.opt,.mOpt,.colorOpt,.key,.grade{
   animation:tileIn .38s cubic-bezier(.22,.75,.25,1) both}
-.stageCard{animation:chainIn .45s cubic-bezier(.22,.75,.25,1) both;transform-origin:50% 30%}
+.stageCard{animation:chainIn .38s cubic-bezier(.22,.75,.25,1) both;transform-origin:50% 30%}
 @keyframes growPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
 .resultScore,.heroNum{animation:growPop .55s cubic-bezier(.22,.75,.25,1) both}
 @keyframes ripple{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
@@ -281,7 +284,7 @@ textarea.ioBox{width:100%;min-height:74px;border-radius:16px;padding:11px;color:
 .hudChip.bump{transform:scale(1.14)}
 button{transition:transform .16s cubic-bezier(.22,.75,.25,1)}
 #views{transition:transform .34s cubic-bezier(.22,.75,.25,1),opacity .3s}
-#views.pillPull{transform:translateY(4px) scale(.995);opacity:.92}
+#views.pillPull{transform:translateY(2px);opacity:.97}
 .gameCard.launching{transform:scale(1.05);border-color:rgba(245,248,255,.9);
   box-shadow:0 0 34px rgba(220,228,245,.35),inset 0 1px 0 rgba(255,255,255,.6);z-index:2}
 @media(prefers-reduced-motion:reduce){
