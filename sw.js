@@ -1,5 +1,5 @@
-/* NG7 MIND service worker v1. Network-first shell, cache = offline fallback. */
-const CACHE = "ng7-mind-v1";
+/* NG7 MIND service worker v2. Network-first shell, cache = offline fallback. */
+const CACHE = "ng7-mind-v2";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./app.js",
   "./manifest.webmanifest", "./favicon.png",

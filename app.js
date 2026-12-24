@@ -407,18 +407,24 @@ function positionPill(animate){
 }
 (function pillDrag(){
   const bar=$("#pillbar"),pill=$("#pill");
-  let down=false,moved=false,startX=0;
+  let down=false,moved=false,startX=0,startPillX=0;
   bar.addEventListener("pointerdown",e=>{down=true;moved=false;startX=e.clientX;
-    bar.setPointerCapture(e.pointerId);pill.classList.add("dragging");
-    $("#views").classList.add("pillPull");move(e)});
+    /* FOCUS lesson: a tap must GLIDE to the nearest tab, never teleport
+       under the finger. Record where the pill is; only a real drag moves
+       it, 1:1 relative to that start, from its current position. */
+    const m=/translateX\((-?[\d.]+)px\)/.exec(pill.style.transform||"");
+    startPillX=m?parseFloat(m[1]):0;
+    try{bar.setPointerCapture(e.pointerId)}catch(_){}});
   bar.addEventListener("pointermove",e=>{if(down)move(e)});
   function move(e){
-    const tabs=$$("#pillbar .tab"),r=bar.getBoundingClientRect();
+    if(Math.abs(e.clientX-startX)<=7)return; // still a tap: pill stays
+    if(!moved){moved=true;pill.classList.add("dragging");
+      $("#views").classList.add("pillPull")}
+    const tabs=$$("#pillbar .tab");
     const w=tabs[0].offsetWidth;
-    let x=e.clientX-r.left-w/2-6;
     const offs=tabs.map(tb=>tb.offsetLeft-6); // RTL: first tab is rightmost
-    x=clamp(x,Math.min(...offs),Math.max(...offs));
-    if(Math.abs(e.clientX-startX)>7)moved=true;
+    const x=clamp(startPillX+(e.clientX-startX),
+      Math.min(...offs),Math.max(...offs));
     pill.style.width=w+"px";pill.style.left="6px";
     pill.style.transform=`translateX(${x}px)`;
   }

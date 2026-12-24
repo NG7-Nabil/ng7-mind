@@ -3,7 +3,7 @@
 html,body{margin:0;padding:0;background:#000;color:#eef0f4;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;
   overscroll-behavior:none}
-body{min-height:100dvh;overflow-x:hidden;user-select:none;-webkit-user-select:none}
+body{min-height:100dvh;overflow-x:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 input,textarea{user-select:text;-webkit-user-select:text}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 button:active{transform:scale(.97)}
@@ -43,7 +43,7 @@ button:active{transform:scale(.97)}
   padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 108px)}
 .view{display:none}
 .view.active{display:block;animation:viewIn .32s cubic-bezier(.2,.8,.25,1)}
-@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes viewIn{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
 .viewTitle{font-size:26px;font-weight:800;margin:10px 2px 14px;letter-spacing:.2px}
 .panel{padding:16px;margin:0 0 14px}
 .panelTitle{font-size:16px;font-weight:800;margin-bottom:10px}
@@ -222,7 +222,7 @@ textarea.ioBox{width:100%;min-height:74px;border-radius:16px;padding:11px;color:
 #pill{position:absolute;top:6px;bottom:6px;border-radius:999px;pointer-events:none;
   background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.10));
   border:1px solid rgba(242,245,252,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 0 20px rgba(215,222,238,.22);
-  transition:transform .34s cubic-bezier(.2,.8,.25,1),width .34s cubic-bezier(.2,.8,.25,1)}
+  transition:transform .5s cubic-bezier(.3,.7,.2,1),width .5s cubic-bezier(.3,.7,.2,1)}
 #pill.dragging{transition:none}
 .tab{flex:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;
   padding:7px 0 5px;font-size:11.5px;font-weight:700;color:#a7adbb;transition:color .2s;border-radius:999px}
@@ -250,7 +250,7 @@ textarea.ioBox{width:100%;min-height:74px;border-radius:16px;padding:11px;color:
 }
 
 /* ---- chained motion: grow/shrink, staggered, linked (Nabil 22:21) ---- */
-@keyframes chainIn{0%{opacity:0;transform:translateY(14px) scale(.94)}
+@keyframes chainIn{0%{opacity:.15;transform:translateY(14px) scale(.94)}
   60%{opacity:1}100%{opacity:1;transform:none}}
 .view.active>*{animation:chainIn .5s cubic-bezier(.22,.75,.25,1) both}
 .view.active>*:nth-child(2){animation-delay:.05s}
